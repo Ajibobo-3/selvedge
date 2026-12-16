@@ -152,6 +152,54 @@ footer b{text-shadow:3px 4px #a33d4b}
 @keyframes blink-bob{0%,90%,100%{transform:scale(1)}94%{transform:scale(.8)}97%{transform:scale(1.15)}}
 @media(max-width:680px){.loom:before{left:-8px;bottom:54px;width:62px;height:74px}.hero:after{right:2%;width:120px;height:120px}.steps:before{display:none}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero:after,.loom:before,.loom:after,.beam,.loom canvas,.steps>div,.steps canvas,.insp:before,.fee:after,#launch:after{animation:none!important}}
+</style><style>
+:root{--bg:#f5f1e8;--ink:#211b30;--soft:#766f7e;--red:#a7474d;--ind:#211a32;--yel:#d8b36a;--line:#d9d0c2;--pan:#eee7da}
+body{background:#f5f1e8;color:#272033;font-family:Figtree,Inter,system-ui,sans-serif;letter-spacing:0}
+h1,h2,h3{font-family:Gabarito,Georgia,serif;letter-spacing:-.045em}
+header{background:rgba(31,25,46,.96);border-bottom:1px solid #d8b36a70;box-shadow:none}
+header b{color:#f1dfb9}
+button,.btn{background:#d8b36a;border:1px solid #e7cf9c;border-radius:8px;box-shadow:0 3px 10px #130d251f;color:#211a32;transition:transform .2s,background .2s,box-shadow .2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #130d2530}
+button:active,.btn:active{transform:translateY(0)}
+button.q{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;box-shadow:none}
+button.q:hover{background:#ffffff12;box-shadow:none}
+.hero{background:#252035;color:#f7f1e6;border-bottom:1px solid #d8b36a}
+.hero:before{opacity:.13;background-image:radial-gradient(#dfc58f 1px,transparent 1.5px);background-size:32px 32px}
+.hero:after{border:1px solid #d8b36a;opacity:.18}
+.hero h1{font-size:clamp(46px,6.2vw,76px);line-height:.99;text-shadow:none;max-width:12ch}
+.hero p{color:#d8d1df}
+.hero .row{gap:12px}
+.hero .loom{background:#171321;border:1px solid #a98c5e;border-radius:16px;padding:18px;box-shadow:0 25px 70px #09071180;transform:rotate(.3deg)}
+.loom:before{border:2px solid #39284e;box-shadow:2px 4px #130e22}
+.loom canvas{border:1px solid #e4c77f;border-radius:8px}
+.beam{height:18px;border:1px solid #8e6d3e;border-radius:8px;box-shadow:0 2px 7px #0008}
+.band{padding-block:clamp(54px,7vw,88px)}
+#how{background:#f5f1e8}
+.steps:before{border-color:#b39a70;opacity:.3}
+.steps>div{background:#fbf9f4;border:1px solid #d9d0c2;border-radius:14px;padding:16px;box-shadow:0 8px 24px #362a4010}
+.steps>div:nth-child(even),.steps>div:nth-child(odd){rotate:0deg}
+.steps>div:hover{box-shadow:0 15px 34px #362a4020}
+.steps canvas{border:1px solid #b19b78;border-radius:10px}
+#launch,#queue{background:#f7f3ea;border:1px solid #d8cdb8;border-radius:16px;padding:24px;box-shadow:0 12px 30px #352a3d0d}
+#launch:after{background:#a7474d;box-shadow:inset -4px -3px #73363f}
+form{background:#fcfaf6;border:1px solid #ded5c8;border-radius:12px;padding:18px}
+input{border:1px solid #cfc4b3;border-radius:7px;background:#fff}
+.insp{background:#211a32;color:#f7f2e8}
+.insp:before{border-color:#d8b36a}
+.insp canvas{border:1px solid #c3a574;border-radius:12px}
+#verdict{background:#302940;border:1px solid #5b4d68;border-radius:8px}
+.gal button{border:0;background:transparent;box-shadow:none}
+.gal canvas{border:1px solid #bca77f;border-radius:12px;box-shadow:0 8px 18px #29203517}
+.fee{background:#e7cf9c;border-block:1px solid #c3a574;color:#282036}
+.fee:after{color:#a7474d}
+.facts div{border-color:#d8cdb8}
+footer{background:#a7474d;border-top:1px solid #e5c47b}
+#intro{background:#211a32}
+.intro-card{background:#f5f1e8;border:1px solid #c7a66c;border-radius:18px;box-shadow:0 25px 70px #09071170;transform:none}
+.thread-mark{color:#a7474d}
+.intro-card h1{color:#211a32}
+@media(max-width:760px){.hero .loom{transform:none} .steps>div:nth-child(even),.steps>div:nth-child(odd){rotate:0}}
+@media(prefers-reduced-motion:reduce){.hero:after,.loom:before,.loom:after,.beam,.loom canvas,.steps>div,.steps canvas,.insp:before,.fee:after,#launch:after{animation:none!important}}
 </style></head><body><div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Arena"><div class="intro-card"><div class="thread-mark">✦ ARENA ✦</div><div class="intro-art" aria-hidden="true"><span>🧶</span><b>🪡</b><i>🧵</i></div><p class="intro-kicker">A little loom. A lot of stitches.</p><h1>Ready to weave?</h1><p>Start the loom and watch a logo become a signed cloth.</p><div><button id="startSilent">Start the loom</button><button id="startSound" class="q">Start with sound</button></div><small>Interactive browser demo · no wallet or blockchain connection</small></div></div>
 
 <style>
