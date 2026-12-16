@@ -109,7 +109,50 @@ footer b{text-shadow:3px 4px #a33d4b}
 @media(max-width:760px){.hero .in{grid-template-columns:1fr}.hero h1{font-size:clamp(46px,12vw,68px)}.hero .loom{transform:none}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:440px){.steps{grid-template-columns:1fr}#launch,#queue{padding:17px}}
 @media(prefers-reduced-motion:reduce){.steps canvas{animation:none}.steps>div,.loom,button,.btn{transition:none}}
-</style><style>#intro{position:fixed;z-index:20;inset:0;background:#ee6754;display:grid;place-items:center;padding:22px;transition:opacity .45s,visibility .45s}#intro.off{opacity:0;visibility:hidden;pointer-events:none}.intro-card{text-align:center;max-width:570px;padding:clamp(26px,6vw,60px);background:#ffeab9;border:5px solid #39284e;border-radius:32px;box-shadow:10px 12px 0 #a6424b;transform:rotate(-1deg)}.thread-mark{font-weight:1000;letter-spacing:.16em;color:#ee6754}.intro-card h1{font-size:clamp(44px,8vw,72px);margin:6px 0}.intro-card p{margin:12px auto}.intro-card small{display:block;margin-top:20px}.intro-art{height:130px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:75px}.intro-art span{animation:bob 2s infinite}.intro-art b{font-size:55px;animation:bob 2.3s infinite reverse}.intro-art i{font-style:normal;font-size:50px;animation:sparkle 1.6s infinite}.intro-kicker{font-weight:900;color:#62526c}@media(prefers-reduced-motion:reduce){#intro{transition:none}.intro-art>*{animation:none}}</style></head><body><div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Selvedge"><div class="intro-card"><div class="thread-mark">✦ SELVEDGE ✦</div><div class="intro-art" aria-hidden="true"><span>🧶</span><b>🪡</b><i>🧵</i></div><p class="intro-kicker">A little loom. A lot of stitches.</p><h1>Ready to weave?</h1><p>Start the loom and watch a logo become a signed cloth.</p><div><button id="startSilent">Start the loom</button><button id="startSound" class="q">Start with sound</button></div><small>Interactive browser demo · no wallet or blockchain connection</small></div></div>
+</style><style>#intro{position:fixed;z-index:20;inset:0;background:#ee6754;display:grid;place-items:center;padding:22px;transition:opacity .45s,visibility .45s}#intro.off{opacity:0;visibility:hidden;pointer-events:none}.intro-card{text-align:center;max-width:570px;padding:clamp(26px,6vw,60px);background:#ffeab9;border:5px solid #39284e;border-radius:32px;box-shadow:10px 12px 0 #a6424b;transform:rotate(-1deg)}.thread-mark{font-weight:1000;letter-spacing:.16em;color:#ee6754}.intro-card h1{font-size:clamp(44px,8vw,72px);margin:6px 0}.intro-card p{margin:12px auto}.intro-card small{display:block;margin-top:20px}.intro-art{height:130px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:75px}.intro-art span{animation:bob 2s infinite}.intro-art b{font-size:55px;animation:bob 2.3s infinite reverse}.intro-art i{font-style:normal;font-size:50px;animation:sparkle 1.6s infinite}.intro-kicker{font-weight:900;color:#62526c}@media(prefers-reduced-motion:reduce){#intro{transition:none}.intro-art>*{animation:none}}</style><style>
+/* Hand-drawn storybook animation layer */
+.hero{background:#ee6754}
+.hero:before{opacity:.22;background-image:radial-gradient(#fff 2px,transparent 2.5px);background-size:28px 28px}
+.hero:after{content:"";position:absolute;right:42%;top:8%;width:190px;height:190px;border:3px dashed #ffcf58;border-radius:50%;opacity:.35;animation:orbit 18s linear infinite;pointer-events:none}
+.hero .in{z-index:1}
+.hero h1{animation:title-pop .75s cubic-bezier(.2,1.5,.5,1) both}
+.loom{isolation:isolate}
+.loom:before{content:"";position:absolute;z-index:2;left:-32px;bottom:60px;width:88px;height:104px;border:4px solid #39284e;border-radius:44% 44% 38% 38%;background:repeating-linear-gradient(35deg,#f9bb52 0 8px,#e88147 8px 15px,#bd4e58 15px 21px);box-shadow:4px 6px #241934;animation:yarn-bob 3s ease-in-out infinite}
+.loom:after{content:"✦";z-index:3;top:-22px;right:22px;color:#ffcc4d;font-size:42px;animation:sparkle 1.8s infinite}
+.beam{animation:beam-wiggle 4s ease-in-out infinite;transform-origin:center}
+.loom canvas{animation:canvas-breathe 5s ease-in-out infinite;box-shadow:inset 0 0 0 3px #ffcf58}
+.steps{position:relative}
+.steps:before{content:"";position:absolute;left:8%;right:8%;top:25px;border-top:4px dashed #e8755b;opacity:.42}
+.steps>div{position:relative}
+.steps>div:nth-child(1){animation:card-float 4.1s ease-in-out infinite}
+.steps>div:nth-child(2){animation:card-float 4.7s ease-in-out -1.1s infinite}
+.steps>div:nth-child(3){animation:card-float 4.4s ease-in-out -2.3s infinite}
+.steps>div:nth-child(4){animation:card-float 5s ease-in-out -1.8s infinite}
+.steps>div:hover{animation-play-state:paused}
+.steps canvas{animation:mascot-bob 3s ease-in-out infinite}
+.steps>div:nth-child(even) canvas{animation-delay:-1.4s}
+#launch,#queue{position:relative}
+#launch:after{content:"";position:absolute;width:24px;height:24px;right:22px;top:20px;border-radius:50%;background:#ee6754;box-shadow:inset -5px -4px #b84e50;animation:blink-bob 3s ease-in-out infinite}
+#qlist li{transition:transform .2s ease,background .2s ease}
+#qlist li:hover{transform:translateX(6px);background:#fff5d5}
+.insp{position:relative;overflow:hidden}
+.insp:before{content:"";position:absolute;right:-100px;top:4%;width:250px;height:250px;border:24px dotted #ffcc4d;border-radius:50%;opacity:.12;animation:orbit 34s linear infinite}
+.insp .in{position:relative}
+.gal button{transition:transform .2s ease!important}
+.gal button:hover{transform:translateY(-7px) rotate(2deg)!important}
+.fee{position:relative;overflow:hidden}
+.fee:after{content:"✳";position:absolute;right:3vw;top:8%;font-size:100px;color:#ee6754;opacity:.28;animation:orbit 24s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes title-pop{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes yarn-bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
+@keyframes beam-wiggle{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-1deg)}97%{transform:rotate(1deg)}}
+@keyframes canvas-breathe{0%,100%{box-shadow:inset 0 0 0 3px #ffcf58}50%{box-shadow:inset 0 0 0 5px #ffe79a}}
+@keyframes card-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes mascot-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes blink-bob{0%,90%,100%{transform:scale(1)}94%{transform:scale(.8)}97%{transform:scale(1.15)}}
+@media(max-width:680px){.loom:before{left:-8px;bottom:54px;width:62px;height:74px}.hero:after{right:2%;width:120px;height:120px}.steps:before{display:none}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero:after,.loom:before,.loom:after,.beam,.loom canvas,.steps>div,.steps canvas,.insp:before,.fee:after,#launch:after{animation:none!important}}
+</style></head><body><div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Selvedge"><div class="intro-card"><div class="thread-mark">✦ SELVEDGE ✦</div><div class="intro-art" aria-hidden="true"><span>🧶</span><b>🪡</b><i>🧵</i></div><p class="intro-kicker">A little loom. A lot of stitches.</p><h1>Ready to weave?</h1><p>Start the loom and watch a logo become a signed cloth.</p><div><button id="startSilent">Start the loom</button><button id="startSound" class="q">Start with sound</button></div><small>Interactive browser demo · no wallet or blockchain connection</small></div></div>
 
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--ind);color:#fff;padding:10px max(5vw,16px)}
