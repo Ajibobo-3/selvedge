@@ -190,7 +190,7 @@ const A=[
  ['Moss Cap','MOSS',grid((x,y)=>{if(y<1&&Math.hypot(x,y*1.15)<9.5)return Math.hypot(x+4,y+4)<1.9||Math.hypot(x-3,y+6)<1.6||Math.hypot(x-5,y+2)<1.3?'#ffffff':'#d8345f';return y>=1&&y<9&&Math.abs(x)<3?(x>1?'#d9c7b4':'#fff0dd'):y>=9?'#2f6b4f':'#b9e3d0'})],
  ['Low Tide','TIDE',grid((x,y)=>Math.hypot(x-3,y+4)<4.6?'#ff8a5c':y>1+Math.sin(x*.7)*1.5?(y>6+Math.sin(x*.7+2)*1.5?'#12355b':'#2a7f9e'):'#ffd9b8')],
  ['Night Tram','TRAM',grid((x,y)=>{if(y>8)return Math.abs(y-9.5)<1?'#8f8ab8':'#2a2556';if(Math.abs(x)<9&&y>-5&&y<=6)return y>-3&&y<1&&((x+20.5)%5)>1?'#ffe48a':'#e8503a';if(y>6&&Math.abs(Math.abs(x)-5)<1.6)return'#111030';if(Math.abs(x)<.9&&y>-9&&y<=-5)return'#8f8ab8';return y>-10&&y<-8?'#8f8ab8':'#3a3478'})],
- ['Slow Comet','SLOW',grid((x,y)=>Math.hypot(x+4,y-4)<4.5?(Math.hypot(x+5,y-3)<2?'#fff':'#ffd23f'):x>-4&&Math.abs(x+y)<(13-x)*.28?'#ff6f91':((x*7+y*13)|0)%17===0?'#fff':'#20194f'])
+ ['Slow Comet','SLOW',grid((x,y)=>Math.hypot(x+4,y-4)<4.5?(Math.hypot(x+5,y-3)<2?'#fff':'#ffd23f'):x>-4&&Math.abs(x+y)<(13-x)*.28?'#ff6f91':((x*7+y*13)|0)%17===0?'#fff':'#20194f')]
 ];
 // "pos" = how many of the 600 records are done
 const cell=i=>{const r=i/25|0,k=i%25;return{r,c:k===24?-1:r%2?23-k:k}};
