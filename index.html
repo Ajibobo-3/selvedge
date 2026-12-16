@@ -227,6 +227,84 @@ footer{background:#a7474d;border-top:1px solid #e5c47b}
 #qlist li button{background:transparent;color:#f3deb6;border:1px solid #a88752;box-shadow:none;border-radius:8px}
 @media(max-width:720px){#launch .pick{grid-template-columns:104px minmax(0,1fr)}#prev{width:104px;height:104px}}
 @media(max-width:380px){#launch,#queue{padding:18px}#launch .pick{grid-template-columns:1fr}#prev{width:100%;height:auto;aspect-ratio:1}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e8;--ink:#28232d;--soft:#746d72;--red:#8e5550;--ind:#211d29;--yel:#c7a86a;--line:#ddd4c7;--pan:#ebe4d9}
+body{font-family:"DM Sans",sans-serif;color:#29242c;background:#f4f0e8}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:-.035em;font-weight:600}
+h1{font-size:clamp(58px,7vw,96px);line-height:.88}
+h2{font-size:clamp(38px,5vw,58px);line-height:.95}
+h3{font-size:27px;line-height:1}
+header{background:#211d29;color:#f8f2e8;border-bottom:1px solid #b59b6a;box-shadow:0 8px 28px #17131d18}
+header b{font-family:"Cormorant Garamond",Georgia,serif;font-size:31px;letter-spacing:.02em;color:#e2c995}
+header a{font-size:13px;letter-spacing:.035em}
+button,.btn{font-family:"DM Sans",sans-serif;font-weight:600;letter-spacing:.02em;border:1px solid #ceb77f;border-radius:7px;background:#c7a86a;color:#211d29;box-shadow:0 3px 9px #16121c18}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px #16121c25;filter:brightness(1.03)}
+button.q{background:transparent;border:1px solid #b9a57a;border-radius:7px;box-shadow:none}
+.hero{background:#211d29;color:#f5efe5;border-bottom:1px solid #b59b6a;padding-top:clamp(72px,10vw,128px);padding-bottom:clamp(76px,10vw,132px)}
+.hero:before{opacity:.11;background-image:linear-gradient(90deg,transparent 49.8%,#d5bd8c 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#d5bd8c 50%,transparent 50.2%);background-size:42px 42px}
+.hero:after{border-color:#d3ba80;opacity:.12}
+.hero h1{max-width:10ch;color:#f4eddf;text-shadow:none}
+.hero p{max-width:48ch;color:#d4cbd0;font-size:17px}
+.hero .row{margin-top:30px;gap:12px}
+.hero .btn{background:#d0b579;border-color:#e3d09f}
+.hero .loom{background:#15121b;border:1px solid #9d855b;border-radius:12px;padding:13px;box-shadow:0 30px 75px #0006;transform:none}
+.loom:before{border-color:#352a3a;box-shadow:2px 4px #100d16}
+.loom canvas{border:1px solid #b99d6c;border-radius:5px;box-shadow:inset 0 0 0 1px #f1d995}
+.beam{height:15px;border:1px solid #8b7045;border-radius:5px;box-shadow:0 2px 6px #0008}
+.band{padding-block:clamp(72px,9vw,112px)}
+#how{background:#f4f0e8}
+#how h2,#cloths h2,#facts h2{max-width:14ch}
+.steps{margin-top:44px;gap:20px}
+.steps:before{border-color:#b69a65}
+.steps>div{background:#faf8f3;border:1px solid #ded6ca;border-radius:10px;padding:13px;box-shadow:0 12px 32px #221b2810}
+.steps>div:nth-child(even),.steps>div:nth-child(odd){rotate:0}
+.steps>div:hover{transform:translateY(-4px);box-shadow:0 20px 40px #221b281a}
+.steps canvas{border:1px solid #b9a274;border-radius:6px}
+#launch,#queue{border-radius:12px;padding:clamp(26px,3.5vw,38px);box-shadow:0 22px 55px #201a2916}
+#launch{background:#fcfaf6;border-color:#ded5c7}
+#launch:before{color:#9d8053;letter-spacing:.22em}
+#launch h2{font-size:clamp(38px,4vw,52px);max-width:12ch}
+#launch form{background:#f6f2eb;border:1px solid #e4dbce;border-radius:9px;padding:22px}
+#prev{border-radius:8px;box-shadow:0 10px 24px #1e19230f}
+#launch label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#736a70}
+#launch input:not([type=file]){border-color:#d9d0c4;border-radius:6px;background:#fffefa}
+#launch form>button[type=submit],#launch form>button:not([type]){background:#292331;border-color:#b79a61;color:#f5eddd;border-radius:6px;min-height:55px;letter-spacing:.045em}
+#queue{background:#292431;border-color:#95805d;color:#f1ebdf}
+#queue h2{font-size:clamp(38px,4vw,52px);color:#f1ebdf}
+#queue p{color:#cac0c5}
+#qlist li{border-color:#504956}
+#qlist li button{color:#e5ce9d;border-color:#927a50;border-radius:6px}
+.insp{background:#211d29;color:#f5efe5}
+.insp:before{border-color:#c7a86a;opacity:.09}
+.insp h2{font-size:clamp(46px,5vw,64px)}
+.insp canvas{border:1px solid #ac9262;border-radius:9px}
+.insp dl{font-size:14px;line-height:1.5}
+#verdict{border:1px solid #514655;background:#2e2935;border-radius:7px}
+.gal{gap:32px 22px}
+.gal button{box-shadow:none!important}
+.gal canvas{border:1px solid #b7a277;border-radius:8px;box-shadow:0 10px 26px #28212c14}
+.stats{border-top:1px solid #d9cdbb;padding-top:26px}
+.stats b{font-family:"Cormorant Garamond",Georgia,serif;font-size:58px;color:#8e5550}
+.fee{background:#e8ddc9;border-block:1px solid #d0c1a5;color:#292331}
+.fee:after{opacity:.13}
+.fee h2{font-size:clamp(42px,5vw,62px)}
+.fee .big{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(66px,9vw,100px);color:#33283b}
+.facts{column-rule:1px solid #ddd3c5}
+.facts div{border-bottom:1px solid #ddd3c5;padding:21px 16px}
+.facts h3{font-size:26px;color:#8e5550}
+footer{background:#211d29;border-top:1px solid #b59b6a;color:#f2ecdf}
+footer b{font-family:"Cormorant Garamond",Georgia,serif;text-shadow:none;color:#e2c995}
+footer a{font-size:14px}
+#intro{background:#211d29}
+.intro-card{background:#f4f0e8;border:1px solid #c5a96c;border-radius:12px;box-shadow:0 35px 90px #08060b75;padding:clamp(36px,7vw,68px)}
+.intro-card h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:.92}
+.intro-card p{max-width:36ch}
+.intro-art{filter:saturate(.78)}
+@keyframes card-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes yarn-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@media(max-width:760px){h1{font-size:clamp(52px,13vw,76px)}.hero .loom{transform:none}.steps{gap:14px}}
+@media(prefers-reduced-motion:reduce){.hero:after,.loom:before,.loom:after,.beam,.loom canvas,.steps>div,.steps canvas,.insp:before,.fee:after,#launch:after{animation:none!important}}
 </style></head><body><div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Arena"><div class="intro-card"><div class="thread-mark">✦ ARENA ✦</div><div class="intro-art" aria-hidden="true"><span>🧶</span><b>🪡</b><i>🧵</i></div><p class="intro-kicker">A little loom. A lot of stitches.</p><h1>Ready to weave?</h1><p>Start the loom and watch a logo become a signed cloth.</p><div><button id="startSilent">Start the loom</button><button id="startSound" class="q">Start with sound</button></div><small>Interactive browser demo · no wallet or blockchain connection</small></div></div>
 
 <style>
