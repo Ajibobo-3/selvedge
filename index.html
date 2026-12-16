@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Selvedge coin loom</title>
+<meta name="claude:search" content="A crypto launch website concept where a coin's logo is woven on a loom, one signed stitch at a time. Visitors upload a logo, join the queue, watch it weave, then inspect, verify or tamper with the 600-record chain. Bold madder red, indigo and yellow textile look. Also: memecoin launchpad demo, pixel ledger, coin logo weaver.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122e);--ink:light-dark(#1c1850,#f3f0ff);--soft:light-dark(#54507c,#bdb8dc);--red:light-dark(#c9283e,#a51d33);--ind:light-dark(#1c1850,#0d0a24);--yel:#ffd23f;--line:light-dark(#c9c6dc,#3b3663);--pan:light-dark(#f3f1fa,#211d45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px);font-weight:800}h2{font-size:clamp(30px,4vw,42px);font-weight:800}h3{font-size:21px}
+p{margin:.7em 0;max-width:65ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,.btn{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:6px;background:var(--yel);color:#1c1850;cursor:pointer;text-decoration:none;display:inline-block}
+button.q{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+input{font:16px Figtree,system-ui,sans-serif;width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--yel)}label{display:block;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}canvas{display:block;width:100%;height:auto}small{font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--ind);color:#fff;padding:10px max(5vw,16px)}
+header .in{display:flex;gap:22px;align-items:center}header b{font:800 24px Gabarito,sans-serif;margin-right:auto}
+header a{text-decoration:none;padding:10px 0}@media(max-width:760px){header a:not(.btn){display:none}}header .btn{padding:10px 16px}
+.hero{background:var(--red);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.loom{max-width:540px;width:100%;margin:auto}.beam{height:30px;border-radius:15px;background:linear-gradient(#ffe07a,#ffd23f 45%,#cf9a14);margin:0 -10px;position:relative;z-index:1}
+.loom canvas{background:#1c1850}.loom .cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.loom{padding:0 10px}}
+</style>
+<header><div class="in"><b>Selvedge</b><a href="#how">How it works</a><a href="#queue">Queue</a><a href="#inspect">Inspect</a><a href="#cloths">Cloths</a><a href="#facts">Plain facts</a><a class="btn" href="#launch">Weave a coin</a></div></header>
+<main>
+<section class="band hero"><div class="in">
+<div><h1>Your coin's logo, woven one signed stitch at a time</h1>
+<p>Bring a logo, a name and a ticker. The loom turns the picture into 576 stitches, signs each one, and closes every row with a seal. Anyone can pull a thread and check it.</p>
+<div class="row"><a class="btn" href="#launch">Weave a coin</a><button class="q" id="sound" aria-pressed="false">Turn sound on</button><button class="q" id="speed">Speed up</button></div>
+<p><small>Working preview. The signing is real and happens in your browser. No wallet is connected and no coin is created. Coins shown are examples.</small></p></div>
+<div class="loom"><div class="beam"></div><canvas id="loom" width="960" height="960" role="img" aria-label="A coin logo being woven on the loom"></canvas><div class="beam"></div><div class="cap"><span id="now"></span><span id="count"></span></div></div>
+</div></section>
+
+<style>.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:34px}.steps canvas{margin-bottom:16px;border-radius:4px}@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}</style>
+<section class="band" id="how"><div class="in"><h2>From logo to finished cloth</h2>
+<div class="steps">
+<div><canvas width="288" height="288" data-p="0"></canvas><h3>Launch</h3><p>Choose a picture, name and ticker, then approve once. The planned live version creates the coin on pump.fun, paired with wrapped Bitcoin.</p></div>
+<div><canvas width="288" height="288" data-p="130"></canvas><h3>Queue</h3><p>The loom holds one cloth at a time. The oldest goes first, unless someone tips to move a coin forward.</p></div>
+<div><canvas width="288" height="288" data-p="390"></canvas><h3>Weave</h3><p>The shuttle runs left, then right. Each stitch records its colour, its place and the stitch before it.</p></div>
+<div><canvas width="288" height="288" data-p="600"></canvas><h3>Hold</h3><p>The cloth is finished and checkable. Creator fees from trading are intended to go to holders in Bitcoin.</p></div>
+</div></div></section>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:16px;margin-top:22px}.pick{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}.pick canvas{border-radius:4px}
+#qlist{list-style:none;padding:0;margin:22px 0 0}#qlist li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}#qlist b,#qlist small{display:block;overflow-wrap:anywhere}#msg{min-height:1.5em;font-weight:600}</style>
+<section class="band" style="background:var(--pan)"><div class="in two">
+<div id="launch"><h2>Put a coin on the loom</h2>
+<form id="f"><div class="pick"><canvas id="prev" width="240" height="240" aria-label="Woven preview of your logo"></canvas><div><label for="file">Logo image</label><input id="file" type="file" accept="image/*"><button type="button" class="q" id="rand" style="margin-top:10px">Use a pattern</button></div></div>
+<div><label for="nm">Coin name</label><input id="nm" maxlength="28" required placeholder="Paper Lantern"></div>
+<div><label for="tk">Ticker</label><input id="tk" maxlength="8" required placeholder="LNTRN" autocapitalize="characters"></div>
+<button>Sign and join the queue</button><div id="msg" role="status"></div></form></div>
+<div id="queue"><h2>Waiting for the loom</h2><p>Oldest first. Adding a tip moves a coin ahead of smaller tips. Tips here are pretend.</p><ul id="qlist"></ul></div>
+</div></section>
+
+<style>.insp{background:var(--ind);color:#fff}.insp .q{color:#fff}.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:20px 0}.insp dt{color:#bdb8dc}.insp dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#verdict{font:600 19px/1.35 Gabarito,sans-serif;min-height:3em;margin-top:18px}.sw{display:inline-block;width:1em;height:1em;vertical-align:-2px;margin-right:8px;border:1px solid #fff}</style>
+<section class="band insp" id="inspect"><div class="in two">
+<div><canvas id="ic" width="960" height="960" role="img" aria-label="Cloth being inspected"></canvas></div>
+<div><h2>Pull any thread</h2><p>A cloth is a chain of 600 records: 576 stitches and 24 row seals. Change one and every later link stops matching.</p>
+<label for="scrub" id="sl">Record</label><input type="range" id="scrub" min="1" max="600" value="214">
+<dl><dt>Cloth</dt><dd id="d0"></dd><dt>Type</dt><dd id="d1"></dd><dt>Colour</dt><dd id="d2"></dd><dt>Previous</dt><dd id="d3"></dd><dt>Hash</dt><dd id="d4"></dd><dt>Signature</dt><dd id="d5"></dd></dl>
+<div class="row"><button id="ver">Verify all 600</button><button class="q" id="tam">Tamper with this one</button><button class="q" id="mend">Mend</button></div><div id="verdict" role="status"></div></div>
+</div></section>
+
+<style>.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px;margin-top:28px}.gal button{background:none;color:inherit;padding:0;text-align:left;border-radius:0;width:100%}.gal canvas{margin-bottom:10px}.gal span{display:block;overflow-wrap:anywhere}.gal .t{font-weight:400;color:var(--soft)}.stats{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:40px}.stats b{display:block;font:800 46px/1 Gabarito,sans-serif;color:light-dark(#c9283e,#ff7a8c);font-variant-numeric:tabular-nums}</style>
+<section class="band" id="cloths"><div class="in"><h2>Finished cloths</h2><p>Select one to inspect it. Yours are kept in this browser.</p><div class="gal" id="gal"></div>
+<div class="stats"><div><b id="s1"></b>cloths finished</div><div><b id="s2"></b>records woven</div><div><b id="s3"></b>in the queue</div></div></div></section>
+
+<style>.fee{background:var(--yel);color:#1c1850}.fee input[type=range]{accent-color:#c9283e;background:transparent}.fee .big{font:800 clamp(44px,8vw,84px)/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.fee label{margin-top:18px}</style>
+<section class="band fee"><div class="in two"><div><h2>Where a 1% creator fee could go</h2><p>In the planned design, holders share the creator fee in wrapped Bitcoin, in proportion to what they hold. No trades means no fees.</p>
+<label for="vol">Trading volume in a day: <span id="vl"></span></label><input type="range" id="vol" min="0" max="100000" step="1000" value="20000"><label for="sh">Share of supply held: <span id="hl"></span></label><input type="range" id="sh" min="0" max="5" step="0.1" value="1"></div>
+<div style="align-self:center"><div class="big" id="fee"></div><p id="feet"></p><p><small>Arithmetic only, before costs. It ignores losses on the coin itself, which can fall to zero.</small></p></div></div></section>
+
+<style>.facts{columns:2;column-gap:clamp(28px,5vw,72px);margin-top:26px}.facts div{break-inside:avoid;padding-bottom:22px}@media(max-width:720px){.facts{columns:1}}footer{background:var(--red);color:#fff}footer .row{gap:8px 26px;margin:18px 0}footer b{font:800 clamp(44px,9vw,110px)/1 Gabarito,sans-serif}footer a{padding:8px 0}</style>
+<section class="band" id="facts"><div class="in"><h2>Plain facts</h2><div class="facts">
+<div><h3>What works today</h3><p>Logo conversion, the queue, weaving, SHA-256 hashing, ECDSA P-256 signatures and verification all run in this page.</p></div>
+<div><h3>What is simulated</h3><p>Tips, coin creation, the Bitcoin pairing and fee sharing. Nothing here touches a blockchain.</p></div>
+<div><h3>One operator</h3><p>A single signer runs the loom. That proves a record was not altered afterwards, but it is not decentralised.</p></div>
+<div><h3>Not quantum-proof</h3><p>P-256 is a standard signature scheme, not a post-quantum one.</p></div>
+<div><h3>The key is temporary</h3><p>Your browser makes a fresh signing key on each visit, so signatures change when you reload.</p></div>
+<div><h3>Your secrets</h3><p>Selvedge never needs a seed phrase or private key. Treat anyone asking for one as a thief.</p></div>
+</div></div></section>
+</main>
+<footer class="band"><div class="in"><b>Selvedge</b><div class="row"><a href="#launch">Weave a coin</a><a href="#queue">Queue</a><a href="#inspect">Inspect</a><a href="#cloths">Cloths</a><a href="#facts">Plain facts</a></div><p><small>A selvedge is the self-finished edge that stops cloth unravelling. Independent project preview, not affiliated with pump.fun, Solana or Bitcoin. No token has been issued. Not financial advice.</small></p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),N=24,T=600,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const grid=f=>Array.from({length:N*N},(_,i)=>f(i%N-11.5,(i/N|0)-11.5));
+const A=[
+ ['Noon Kite','KITE',grid((x,y)=>{const d=Math.abs(x)*1.25+Math.abs(y+2);return d<9?(x<0?(y<-2?'#ffd23f':'#f08a24'):(y<-2?'#fff4cf':'#ffd23f')):y>6&&Math.abs(x-Math.sin(y)*2)<1?'#ffffff':'#2c7fb8'})],
+ ['Moss Cap','MOSS',grid((x,y)=>{if(y<1&&Math.hypot(x,y*1.15)<9.5)return Math.hypot(x+4,y+4)<1.9||Math.hypot(x-3,y+6)<1.6||Math.hypot(x-5,y+2)<1.3?'#ffffff':'#d8345f';return y>=1&&y<9&&Math.abs(x)<3?(x>1?'#d9c7b4':'#fff0dd'):y>=9?'#2f6b4f':'#b9e3d0'})],
+ ['Low Tide','TIDE',grid((x,y)=>Math.hypot(x-3,y+4)<4.6?'#ff8a5c':y>1+Math.sin(x*.7)*1.5?(y>6+Math.sin(x*.7+2)*1.5?'#12355b':'#2a7f9e'):'#ffd9b8')],
+ ['Night Tram','TRAM',grid((x,y)=>{if(y>8)return Math.abs(y-9.5)<1?'#8f8ab8':'#2a2556';if(Math.abs(x)<9&&y>-5&&y<=6)return y>-3&&y<1&&((x+20.5)%5)>1?'#ffe48a':'#e8503a';if(y>6&&Math.abs(Math.abs(x)-5)<1.6)return'#111030';if(Math.abs(x)<.9&&y>-9&&y<=-5)return'#8f8ab8';return y>-10&&y<-8?'#8f8ab8':'#3a3478'})],
+ ['Slow Comet','SLOW',grid((x,y)=>Math.hypot(x+4,y-4)<4.5?(Math.hypot(x+5,y-3)<2?'#fff':'#ffd23f'):x>-4&&Math.abs(x+y)<(13-x)*.28?'#ff6f91':((x*7+y*13)|0)%17===0?'#fff':'#20194f'])
+];
+// "pos" = how many of the 600 records are done
+const cell=i=>{const r=i/25|0,k=i%25;return{r,c:k===24?-1:r%2?23-k:k}};
+function draw(cv,px,pos,mark=-1){const g=cv.getContext('2d'),W=cv.width,s=W/N;g.fillStyle='#1c1850';g.fillRect(0,0,W,W);
+ g.fillStyle='#8f8ab8';for(let c=0;c<N;c++)g.fillRect((c+.28)*s,0,s*.14,W),g.fillRect((c+.62)*s,0,s*.14,W);
+ for(let i=0;i<pos;i++){const{r,c}=cell(i);if(c<0)continue;const x=c*s,y=r*s;g.fillStyle=px[r*N+c];g.fillRect(x,y,s+.5,s+.5);
+  if((r+c)%2){g.fillStyle='rgba(0,0,0,.2)';g.fillRect(x,y,s*.12,s);g.fillRect(x+s*.88,y,s*.12,s);g.fillStyle='rgba(255,255,255,.16)';g.fillRect(x+s*.36,y,s*.2,s)}
+  else{g.fillStyle='rgba(0,0,0,.2)';g.fillRect(x,y,s,s*.12);g.fillRect(x,y+s*.88,s,s*.12);g.fillStyle='rgba(255,255,255,.16)';g.fillRect(x,y+s*.36,s,s*.2)}}
+ if(pos>0&&pos<T){const{r,c}=cell(pos),x=((c<0?(r%2?0:23):c)+.5)*s,y=(r+.5)*s;g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y+s*.35,s*2.1,s*.55,0,0,7);g.fill();g.fillStyle='#ffd23f';g.beginPath();g.ellipse(x,y,s*2.1,s*.55,0,0,7);g.fill();g.fillStyle='#c9283e';g.fillRect(x-s*.8,y-s*.2,s*1.6,s*.4)}
+ if(mark>=0){const{r,c}=cell(mark);g.lineWidth=s*.3;g.strokeStyle='#fff';g.strokeRect(c<0?s*.15:c*s,r*s,c<0?W-s*.3:s,s);g.lineWidth=s*.12;g.strokeStyle='#c9283e';g.strokeRect(c<0?s*.15:c*s,r*s,c<0?W-s*.3:s,s)}}
+
+// chain
+const enc=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join(''),sha=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
+const alg={name:'ECDSA',hash:'SHA-256'};let keyP;const key=()=>keyP||=crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+const body=(k,i,v,p)=>[k.tk,i+1,v,p].join('|');
+async function chain(k){if(k.recs)return k.recs;const pr=(await key()).privateKey,o=[];let p='0'.repeat(64),row='';
+ for(let i=0;i<T;i++){const{r,c}=cell(i);let v;if(c<0){v='seal:'+await sha(row);row=''}else v=k.px[r*N+c];const h=await sha(body(k,i,v,p));if(c>=0)row+=h;o.push({v,p,h});p=h}
+ const sg=await Promise.all(o.map(q=>crypto.subtle.sign(alg,pr,enc.encode(q.h))));o.forEach((q,i)=>q.s=sg[i]);return k.recs=o}
+async function verify(k){const pb=(await key()).publicKey;let p='0'.repeat(64),row='';for(let i=0;i<T;i++){const q=k.recs[i],{c}=cell(i);
+ if(q.p!==p||await sha(body(k,i,q.v,p))!==q.h||(c<0&&q.v!=='seal:'+await sha(row))||!await crypto.subtle.verify(alg,pb,q.s,enc.encode(q.h)))return i;if(c<0)row='';else row+=q.h;p=q.h}return-1}
+
+// state
+let n=0;const mk=(a,mine,tip=0)=>({id:n++,nm:a[0],tk:a[1],px:a[2],mine,tip});
+let done=[mk(A[1]),mk(A[2])],cur=mk(A[0]),queue=[mk(A[3]),mk(A[4])],pos=330,fast=false,snd=null,sel=done[0];
+const ok=a=>Array.isArray(a)&&Array.isArray(a[2])&&a[2].length===N*N&&a[2].every(c=>/^#[0-9a-f]{3,6}$/i.test(c));
+try{JSON.parse(localStorage.getItem('selvedge')||'[]').filter(ok).forEach(a=>done.unshift(mk(a,true)))}catch{}
+const save=()=>{try{localStorage.setItem('selvedge',JSON.stringify(done.filter(k=>k.mine).slice(0,30).reverse().map(k=>[k.nm,k.tk,k.px])))}catch{}};
+const order=()=>queue.sort((a,b)=>b.tip-a.tip||a.id-b.id);
+function lists(){order();$('qlist').innerHTML=queue.map(k=>`<li><canvas width="96" height="96" data-k="${k.id}"></canvas><div><b>${esc(k.nm)}</b><small>$${esc(k.tk)}${k.mine?', yours':''}${k.tip?`, tipped ${k.tip.toFixed(1)} SOL`:''}</small></div><button data-t="${k.id}" aria-label="Tip ${esc(k.nm)} 0.1 pretend SOL">Tip 0.1</button></li>`).join('')||'<li style="display:block">The queue is empty. The next coin goes straight on the loom.</li>';
+ $('gal').innerHTML=done.map(k=>`<button data-g="${k.id}"><canvas width="240" height="240" data-k="${k.id}"></canvas><span>${esc(k.nm)}</span><span class="t">$${esc(k.tk)}${k.mine?', yours':', example'}</span></button>`).join('');
+ document.querySelectorAll('[data-k]').forEach(c=>draw(c,[...queue,...done].find(k=>k.id==c.dataset.k).px,T));$('s1').textContent=done.length;stat()}
+function stat(){$('s2').textContent=(done.length*T+(cur?Math.floor(pos):0)).toLocaleString('en');$('s3').textContent=queue.length}
+$('qlist').onclick=e=>{const b=e.target.closest('[data-t]');if(b){const id=b.dataset.t;queue.find(k=>k.id==id).tip+=.1;lists();document.querySelector(`[data-t="${id}"]`)?.focus()}};
+$('gal').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sel=done.find(k=>k.id==b.dataset.g);$('verdict').textContent='';show();$('inspect').scrollIntoView()}};
+
+// loom
+let last=0,seen=-1,shown=cur;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(t){const dt=Math.min(t-last,100);last=t;
+ if(!cur&&queue.length){order();cur=shown=queue.shift();pos=0;seen=-1;lists()}
+ if(cur){pos=Math.min(T,pos+dt*(fast?.2:.022));const p=still?Math.floor(pos/25)*25:Math.floor(pos);
+  if(p!==seen){seen=p;draw($('loom'),cur.px,p);$('now').textContent=`${cur.nm} ($${cur.tk})`;$('count').textContent=`${p} of 600`;stat();
+   if(snd&&!document.hidden){const o=snd.createOscillator(),g=snd.createGain(),w=snd.currentTime;o.type='triangle';o.frequency.value=p%25===0?160:300+(p%25)*14;g.gain.setValueAtTime(.05,w);g.gain.exponentialRampToValueAtTime(.0001,w+.07);o.connect(g).connect(snd.destination);o.start(w);o.stop(w+.08)}}
+  if(pos>=T){done.unshift(cur);if(cur.mine){save();sel=cur;$('msg').textContent=`${cur.nm} is finished. It is ready to inspect.`;show()}cur=null;lists()}}
+ requestAnimationFrame(tick)}
+$('speed').onclick=e=>{fast=!fast;e.target.textContent=fast?'Normal speed':'Speed up'};
+$('sound').onclick=e=>{try{if(snd){snd.close();snd=null}else snd=new AudioContext()}catch{snd=null}e.target.textContent=snd?'Turn sound off':'Turn sound on';e.target.setAttribute('aria-pressed',!!snd)};
+
+// launch
+let mine;const pattern=()=>{const h=Math.random()*360|0,a=2+Math.random()*4|0,b=Math.random()*3,cv=document.createElement('canvas').getContext('2d');const col=d=>{cv.fillStyle=`hsl(${(h+d)%360} 75% ${d?60:38}%)`;return cv.fillStyle};const P=[col(0),col(45),col(170),'#ffffff'];return grid((x,y)=>P[Math.floor((Math.abs(x)+Math.abs(y)*(1+b/3))/a+(Math.abs(x)>Math.abs(y)?1:0))%4])};
+const setPx=p=>{mine=p;draw($('prev'),p,T)};$('rand').onclick=()=>{$('file').value='';setPx(pattern())};setPx(pattern());
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image,u=URL.createObjectURL(f);
+ im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),w=im.naturalWidth||300,h=im.naturalHeight||300,m=Math.min(w,h);g.fillStyle='#fff';g.fillRect(0,0,N,N);g.imageSmoothingQuality='high';g.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,N,N);const d=g.getImageData(0,0,N,N).data;
+  setPx(Array.from({length:N*N},(_,i)=>'#'+[0,1,2].map(j=>(Math.round(d[i*4+j]/17)*17).toString(16).padStart(2,'0')).join('')));URL.revokeObjectURL(u);$('msg').textContent=''};
+ im.onerror=()=>{URL.revokeObjectURL(u);$('msg').textContent='That file could not be read. Try a PNG or JPG.'};im.src=u};
+$('f').onsubmit=async e=>{e.preventDefault();const nm=$('nm').value.trim(),tk=$('tk').value.replace(/[^a-z0-9]/gi,'').toUpperCase();if(!nm||!tk){$('msg').textContent='Add a name, and a ticker using letters or numbers.';return}
+ const k=mk([nm,tk,mine],true);$('msg').textContent='Signing 600 records...';try{await chain(k)}catch{$('msg').textContent='This browser blocked signing, so the coin was not added.';return}
+ queue.push(k);lists();$('msg').textContent=`${nm} is signed and number ${queue.indexOf(k)+1} in the queue.`;$('nm').value=$('tk').value='';setPx(pattern())};
+
+// inspect
+async function show(){const k=sel,i=$('scrub').value-1,{r,c}=cell(i);$('sl').textContent=`Record ${i+1} of 600`;draw($('ic'),k.px,T,i);
+ try{await chain(k)}catch{$('verdict').textContent='This browser blocked signing, so records are unavailable.';return}if(k!==sel||i!=$('scrub').value-1)return;
+ const q=k.recs[i];$('d0').textContent=`${k.nm} ($${k.tk})`;$('d1').textContent=c<0?`Seal for row ${r+1}`:`Stitch, row ${r+1}, column ${c+1}`;$('d2').innerHTML=c<0?'None, seals the 24 stitches in this row':`<i class="sw" style="background:${q.v}"></i>${q.v}`;$('d3').textContent=q.p.slice(0,32)+'…';$('d4').textContent=q.h.slice(0,32)+'…';$('d5').textContent=hex(q.s).slice(0,32)+'…'}
+$('scrub').oninput=show;
+$('ver').onclick=async e=>{const k=sel;e.target.disabled=true;$('verdict').textContent='Checking...';try{await chain(k);const b=await verify(k);$('verdict').textContent=b<0?'All 600 records match, and every signature is valid.':`Broken at record ${b+1}. Its contents no longer match its hash.`}catch{$('verdict').textContent='This browser blocked the check.'}e.target.disabled=false};
+$('tam').onclick=async()=>{const k=sel,i=$('scrub').value-1;try{await chain(k)}catch{return}if(cell(i).c<0)k.recs[i].v='seal:forged';else{k.recs[i].v=k.recs[i].v==='#00ff88'?'#ff00aa':'#00ff88';k.px0||=k.px;k.px=[...k.px];const{r,c}=cell(i);k.px[r*N+c]=k.recs[i].v}$('verdict').textContent=`Record ${i+1} was altered. Now verify the cloth.`;show()};
+$('mend').onclick=()=>{if(sel.px0){sel.px=sel.px0;sel.px0=null}sel.recs=null;$('verdict').textContent='Restored and signed again.';show()};
+
+const fee=()=>{const v=+$('vol').value,h=+$('sh').value,f=m=>'$'+m.toLocaleString('en',{maximumFractionDigits:2});$('vl').textContent=f(v);$('hl').textContent=h+'%';$('fee').textContent=f(v*.01*h/100);$('feet').textContent=`for that holder, from a ${f(v*.01)} fee pool shared by everyone.`};$('vol').oninput=$('sh').oninput=fee;fee();
+document.querySelectorAll('[data-p]').forEach(c=>draw(c,A[4][2],+c.dataset.p));lists();show();requestAnimationFrame(t=>{last=t;tick(t)});
+}</script></body></html>
