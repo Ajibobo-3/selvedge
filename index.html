@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Selvedge coin loom</title>
+<title>Arena coin loom</title>
 <meta name="claude:search" content="A crypto launch website concept where a coin's logo is woven on a loom, one signed stitch at a time. Visitors upload a logo, join the queue, watch it weave, then inspect, verify or tamper with the 600-record chain. Bold madder red, indigo and yellow textile look. Also: memecoin launchpad demo, pixel ledger, coin logo weaver.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&display=swap">
@@ -152,7 +152,7 @@ footer b{text-shadow:3px 4px #a33d4b}
 @keyframes blink-bob{0%,90%,100%{transform:scale(1)}94%{transform:scale(.8)}97%{transform:scale(1.15)}}
 @media(max-width:680px){.loom:before{left:-8px;bottom:54px;width:62px;height:74px}.hero:after{right:2%;width:120px;height:120px}.steps:before{display:none}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero:after,.loom:before,.loom:after,.beam,.loom canvas,.steps>div,.steps canvas,.insp:before,.fee:after,#launch:after{animation:none!important}}
-</style></head><body><div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Selvedge"><div class="intro-card"><div class="thread-mark">✦ SELVEDGE ✦</div><div class="intro-art" aria-hidden="true"><span>🧶</span><b>🪡</b><i>🧵</i></div><p class="intro-kicker">A little loom. A lot of stitches.</p><h1>Ready to weave?</h1><p>Start the loom and watch a logo become a signed cloth.</p><div><button id="startSilent">Start the loom</button><button id="startSound" class="q">Start with sound</button></div><small>Interactive browser demo · no wallet or blockchain connection</small></div></div>
+</style></head><body><div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Arena"><div class="intro-card"><div class="thread-mark">✦ ARENA ✦</div><div class="intro-art" aria-hidden="true"><span>🧶</span><b>🪡</b><i>🧵</i></div><p class="intro-kicker">A little loom. A lot of stitches.</p><h1>Ready to weave?</h1><p>Start the loom and watch a logo become a signed cloth.</p><div><button id="startSilent">Start the loom</button><button id="startSound" class="q">Start with sound</button></div><small>Interactive browser demo · no wallet or blockchain connection</small></div></div>
 
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--ind);color:#fff;padding:10px max(5vw,16px)}
@@ -164,7 +164,7 @@ header a{text-decoration:none;padding:10px 0}@media(max-width:760px){header a:no
 .loom canvas{background:#1c1850}.loom .cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-weight:600;font-variant-numeric:tabular-nums}
 @media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.loom{padding:0 10px}}
 </style>
-<header><div class="in"><b>Selvedge</b><a href="#how">How it works</a><a href="#queue">Queue</a><a href="#inspect">Inspect</a><a href="#cloths">Cloths</a><a href="#facts">Plain facts</a><a class="btn" href="#launch">Weave a coin</a></div></header>
+<header><div class="in"><b>Arena</b><a href="#how">How it works</a><a href="#queue">Queue</a><a href="#inspect">Inspect</a><a href="#cloths">Cloths</a><a href="#facts">Plain facts</a><a class="btn" href="#launch">Weave a coin</a></div></header>
 <main>
 <section class="band hero"><div class="in" style="display:block;max-width:1240px;margin:0 auto 22px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#edbd4d">A tiny animated loom · 600 signed records</div><div class="in">
 <div><h1>Your coin's logo, woven one signed stitch at a time</h1>
@@ -220,10 +220,10 @@ form{display:grid;gap:16px;margin-top:22px}.pick{display:grid;grid-template-colu
 <div><h3>One operator</h3><p>A single signer runs the loom. That proves a record was not altered afterwards, but it is not decentralised.</p></div>
 <div><h3>Not quantum-proof</h3><p>P-256 is a standard signature scheme, not a post-quantum one.</p></div>
 <div><h3>The key is temporary</h3><p>Your browser makes a fresh signing key on each visit, so signatures change when you reload.</p></div>
-<div><h3>Your secrets</h3><p>Selvedge never needs a seed phrase or private key. Treat anyone asking for one as a thief.</p></div>
+<div><h3>Your secrets</h3><p>Arena never needs a seed phrase or private key. Treat anyone asking for one as a thief.</p></div>
 </div></div></section>
 </main>
-<footer class="band"><div class="in"><b>Selvedge</b><div class="row"><a href="#launch">Weave a coin</a><a href="#queue">Queue</a><a href="#inspect">Inspect</a><a href="#cloths">Cloths</a><a href="#facts">Plain facts</a></div><p><small>A selvedge is the self-finished edge that stops cloth unravelling. Independent project preview, not affiliated with pump.fun, Solana or Bitcoin. No token has been issued. Not financial advice.</small></p></div></footer>
+<footer class="band"><div class="in"><b>Arena</b><div class="row"><a href="#launch">Weave a coin</a><a href="#queue">Queue</a><a href="#inspect">Inspect</a><a href="#cloths">Cloths</a><a href="#facts">Plain facts</a></div><p><small>A Arena is where ideas are woven into lasting cloth. Independent project preview, not affiliated with pump.fun, Solana or Bitcoin. No token has been issued. Not financial advice.</small></p></div></footer>
 
 <script>{
 const $=i=>document.getElementById(i),N=24,T=600,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -259,8 +259,8 @@ async function verify(k){const pb=(await key()).publicKey;let p='0'.repeat(64),r
 let n=0;const mk=(a,mine,tip=0)=>({id:n++,nm:a[0],tk:a[1],px:a[2],mine,tip});
 let done=[mk(A[1]),mk(A[2])],cur=mk(A[0]),queue=[mk(A[3]),mk(A[4])],pos=330,fast=false,snd=null,sel=done[0];
 const ok=a=>Array.isArray(a)&&Array.isArray(a[2])&&a[2].length===N*N&&a[2].every(c=>/^#[0-9a-f]{3,6}$/i.test(c));
-try{JSON.parse(localStorage.getItem('selvedge')||'[]').filter(ok).forEach(a=>done.unshift(mk(a,true)))}catch{}
-const save=()=>{try{localStorage.setItem('selvedge',JSON.stringify(done.filter(k=>k.mine).slice(0,30).reverse().map(k=>[k.nm,k.tk,k.px])))}catch{}};
+try{JSON.parse((localStorage.getItem('arenaCloths')||localStorage.getItem('selvedge'))||'[]').filter(ok).forEach(a=>done.unshift(mk(a,true)))}catch{}
+const save=()=>{try{localStorage.setItem('arenaCloths',JSON.stringify(done.filter(k=>k.mine).slice(0,30).reverse().map(k=>[k.nm,k.tk,k.px])))}catch{}};
 const order=()=>queue.sort((a,b)=>b.tip-a.tip||a.id-b.id);
 function lists(){order();$('qlist').innerHTML=queue.map(k=>`<li><canvas width="96" height="96" data-k="${k.id}"></canvas><div><b>${esc(k.nm)}</b><small>$${esc(k.tk)}${k.mine?', yours':''}${k.tip?`, tipped ${k.tip.toFixed(1)} SOL`:''}</small></div><button data-t="${k.id}" aria-label="Tip ${esc(k.nm)} 0.1 pretend SOL">Tip 0.1</button></li>`).join('')||'<li style="display:block">The queue is empty. The next coin goes straight on the loom.</li>';
  $('gal').innerHTML=done.map(k=>`<button data-g="${k.id}"><canvas width="240" height="240" data-k="${k.id}"></canvas><span>${esc(k.nm)}</span><span class="t">$${esc(k.tk)}${k.mine?', yours':', example'}</span></button>`).join('');
@@ -303,7 +303,7 @@ $('mend').onclick=()=>{if(sel.px0){sel.px=sel.px0;sel.px0=null}sel.recs=null;$('
 
 const fee=()=>{const v=+$('vol').value,h=+$('sh').value,f=m=>'$'+m.toLocaleString('en',{maximumFractionDigits:2});$('vl').textContent=f(v);$('hl').textContent=h+'%';$('fee').textContent=f(v*.01*h/100);$('feet').textContent=`for that holder, from a ${f(v*.01)} fee pool shared by everyone.`};$('vol').oninput=$('sh').oninput=fee;fee();
 document.querySelectorAll('[data-p]').forEach(c=>draw(c,A[4][2],+c.dataset.p));lists();show();requestAnimationFrame(t=>{last=t;tick(t)});
-}const intro=document.getElementById('intro');const enter=()=>{intro.classList.add('off');try{sessionStorage.setItem('selvedgeEntered','1')}catch{}};document.getElementById('startSilent').onclick=enter;document.getElementById('startSound').onclick=()=>{document.getElementById('sound').click();enter()};try{if(sessionStorage.getItem('selvedgeEntered'))intro.classList.add('off')}catch{}document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.classList.contains('off'))enter()});
+}const intro=document.getElementById('intro');const enter=()=>{intro.classList.add('off');try{sessionStorage.setItem('arenaEntered','1')}catch{}};document.getElementById('startSilent').onclick=enter;document.getElementById('startSound').onclick=()=>{document.getElementById('sound').click();enter()};try{if(sessionStorage.getItem('arenaEntered'))intro.classList.add('off')}catch{}document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.classList.contains('off'))enter()});
 </script><script>
-(()=>{const bind=()=>{const intro=document.getElementById('intro');if(!intro)return;const close=()=>{intro.classList.add('off');intro.setAttribute('aria-hidden','true');try{sessionStorage.setItem('selvedgeEntered','1')}catch{}};document.getElementById('startSilent')?.addEventListener('click',close);document.getElementById('startSound')?.addEventListener('click',()=>{close();try{document.getElementById('sound')?.click()}catch{}});intro.addEventListener('click',e=>{if(e.target===intro)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.classList.contains('off'))close()});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind()})();
+(()=>{const bind=()=>{const intro=document.getElementById('intro');if(!intro)return;const close=()=>{intro.classList.add('off');intro.setAttribute('aria-hidden','true');try{sessionStorage.setItem('arenaEntered','1')}catch{}};document.getElementById('startSilent')?.addEventListener('click',close);document.getElementById('startSound')?.addEventListener('click',()=>{close();try{document.getElementById('sound')?.click()}catch{}});intro.addEventListener('click',e=>{if(e.target===intro)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.classList.contains('off'))close()});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind()})();
 </script></body></html>
