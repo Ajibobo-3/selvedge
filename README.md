@@ -1,10 +1,10 @@
-# Selvedge
+# Arena
 
-Selvedge is an interactive, browser-only concept demo for weaving a coin logo into a verifiable digital cloth.
+Arena is an interactive, browser-based concept demo for weaving a coin logo into a verifiable digital cloth.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve this folder with any static file server. No build step or dependencies are required.
+Open `index.html` in a modern browser or serve the folder with any static file server. No build step or dependencies are required.
 
 ## Try the demo
 
@@ -14,11 +14,11 @@ Open `index.html` in a modern browser, or serve this folder with any static file
 - Select a finished cloth, scrub through its 600 records, verify the chain, tamper with a record, and mend it.
 - Adjust the fee calculator inputs.
 
-Your created cloths are stored in this browser's local storage. They do not sync across devices.
+Cloths you create are stored in this browser and do not sync across devices.
 
-## What is and is not live
+## What is simulated
 
-The logo conversion, queue, weaving animation, SHA-256 record hashes, browser-generated ECDSA P-256 signatures, and verification run in the browser. Queue tips, coin creation, Bitcoin pairing, and fee distribution are simulations. The demo does not connect a wallet or create a token, and the sample coins are examples.
+Logo conversion, queue behavior, weaving animation, SHA-256 record hashes, browser-generated ECDSA P-256 signatures, and verification run in the browser. Queue tips, coin creation, Bitcoin pairing, and fee distribution are simulations. The demo does not connect a wallet or create a token; sample coins are examples.
 
 ## Deploy
 
